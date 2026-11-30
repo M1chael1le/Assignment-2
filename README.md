@@ -27,18 +27,14 @@ I sent the same client twice and changed only the month of contact.
 | month = "may" | no | 0.07 |
 | month = "nov" | no | 0.05 |
 
-Both predictions were "no," and the probability dropped slightly from 0.07 to 0.05. This does not fully make sense for the business. In the raw data, about ___% of May clients subscribed compared with ___% of November clients, so I expected November to score higher.
+Both predictions were "no," and the probability dropped slightly from 0.07 to 0.05. This does not fully make sense for the business. In the raw data, about 6.5% of May clients subscribed compared with 9.6% of November clients, so I expected November to score higher.
 
 The likely reason is that the economic features in this dataset, like `euribor3m`, `emp.var.rate` and `nr.employed`, are tied to when the call happened. My test client kept May's economic values but had November as the month, which is a combination that never appears in real data. Logistic Regression judges each feature's effect while holding the others fixed, so the month effect it learned is not the same as the raw subscribe rate by month.
 
 The prediction stayed "no" because the model almost never predicts "yes," which matches its recall of 0.19. For the bank, the probability is more useful than the label, since it can rank which clients to call first.
 
-Both predictions were "no," and the probability dropped slightly from 0.07 to 0.05. This does not fully make sense for the business. In the raw data, about 6.5% of May clients subscribed compared with 9.6% of November clients, so I expected November to score higher.
-
-AI Use
+## AI Use
 
 I used Claude for most of the code in this project. It wrote the PyCaret and scikit-learn sections of discovery.py, the FastAPI app in main.py, and first drafts of parts of this README. I chose the dataset after Claude pointed out that my first choice, the Car Evaluation dataset, was synthetic and had no numeric features. I ran every script myself, took the screenshots, chose what to test in the prediction experiment, and checked the results against the data. I split it this way because most of the code is standard boilerplate, and I wanted to spend my time understanding the results instead of typing setup code.
 
 One thing the AI left out was input checking in the API. During my experiment I typed "november" instead of "nov," and the API accepted it without any error. The model had never seen that value, so it quietly ignored the month and returned a misleading probability. I only caught it because the result looked off. A better version would limit each categorical field to the values found in the training data. I also checked the AI's interpretation of my experiment by calculating the actual subscribe rate for each month myself before writing it up.
-
-Read it through and fix anything that isn't accurate to what you did. If you wrote or changed any code yourself, add that.
